@@ -1,0 +1,6 @@
+let e=document.querySelector("#bookmarkInput"),t=document.querySelector("#addBookmarkBtn"),u=document.querySelector("#bookmarkList"),o=JSON.parse(localStorage.getItem("bookmarks"))||[];function a(){localStorage.setItem("bookmarks",JSON.stringify(o))}function r(){u.innerHTML="",o.forEach((t,l)=>{let n=document.createElement("li");n.innerHTML=`
+      <a href="${t}" target="_blank">${t}</a>
+      <button class="editBtn">\u{420}\u{435}\u{434}\u{430}\u{433}\u{443}\u{432}\u{430}\u{442}\u{438}</button>
+      <button class="deleteBtn">\u{412}\u{438}\u{434}\u{430}\u{43B}\u{438}\u{442}\u{438}</button>
+    `,u.appendChild(n),n.querySelector(".deleteBtn").addEventListener("click",()=>{o.splice(l,1),a(),r()}),n.querySelector(".editBtn").addEventListener("click",()=>{e.value=t,o.splice(l,1),a(),r()})})}t.addEventListener("click",()=>{let t=e.value.trim();t&&(o.push(t),a(),r(),e.value="")}),r();let l=document.querySelector("#username"),n=document.querySelector("#password");document.querySelector("#saveBtn").addEventListener("click",()=>{localStorage.setItem("username",l.value),localStorage.setItem("password",n.value)}),l.value=localStorage.getItem("username")||"",n.value=localStorage.getItem("password")||"";
+//# sourceMappingURL=JS-4_HW-8.217c5223.js.map
